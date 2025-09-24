@@ -9,45 +9,30 @@
  * @since Twenty Twenty-Five 1.0
  */
 
-// Adds theme support for post formats.
+/*--------------------------------------------------------------
+# Post formats support
+--------------------------------------------------------------*/
 if ( ! function_exists( 'twentytwentyfive_post_format_setup' ) ) :
-	/**
-	 * Adds theme support for post formats.
-	 *
-	 * @since Twenty Twenty-Five 1.0
-	 *
-	 * @return void
-	 */
 	function twentytwentyfive_post_format_setup() {
 		add_theme_support( 'post-formats', array( 'aside', 'audio', 'chat', 'gallery', 'image', 'link', 'quote', 'status', 'video' ) );
 	}
 endif;
 add_action( 'after_setup_theme', 'twentytwentyfive_post_format_setup' );
 
-// Enqueues editor-style.css in the editors.
+/*--------------------------------------------------------------
+# Editor style
+--------------------------------------------------------------*/
 if ( ! function_exists( 'twentytwentyfive_editor_style' ) ) :
-	/**
-	 * Enqueues editor-style.css in the editors.
-	 *
-	 * @since Twenty Twenty-Five 1.0
-	 *
-	 * @return void
-	 */
 	function twentytwentyfive_editor_style() {
 		add_editor_style( 'assets/css/editor-style.css' );
 	}
 endif;
 add_action( 'after_setup_theme', 'twentytwentyfive_editor_style' );
 
-// Enqueues style.css on the front.
+/*--------------------------------------------------------------
+# Front-end style.css
+--------------------------------------------------------------*/
 if ( ! function_exists( 'twentytwentyfive_enqueue_styles' ) ) :
-	/**
-	 * Enqueues style.css on the front.
-	 *
-	 * @since Twenty Twenty-Five 1.0
-	 *
-	 * @return void
-	 */
 	function twentytwentyfive_enqueue_styles() {
 		wp_enqueue_style(
 			'twentytwentyfive-style',
@@ -59,15 +44,10 @@ if ( ! function_exists( 'twentytwentyfive_enqueue_styles' ) ) :
 endif;
 add_action( 'wp_enqueue_scripts', 'twentytwentyfive_enqueue_styles' );
 
-// Registers custom block styles.
+/*--------------------------------------------------------------
+# Block styles
+--------------------------------------------------------------*/
 if ( ! function_exists( 'twentytwentyfive_block_styles' ) ) :
-	/**
-	 * Registers custom block styles.
-	 *
-	 * @since Twenty Twenty-Five 1.0
-	 *
-	 * @return void
-	 */
 	function twentytwentyfive_block_styles() {
 		register_block_style(
 			'core/list',
@@ -75,30 +55,23 @@ if ( ! function_exists( 'twentytwentyfive_block_styles' ) ) :
 				'name'         => 'checkmark-list',
 				'label'        => __( 'Checkmark', 'twentytwentyfive' ),
 				'inline_style' => '
-				ul.is-style-checkmark-list {
-					list-style-type: "\2713";
-				}
-
-				ul.is-style-checkmark-list li {
-					padding-inline-start: 1ch;
-				}',
+					ul.is-style-checkmark-list {
+						list-style-type: "\2713";
+					}
+					ul.is-style-checkmark-list li {
+						padding-inline-start: 1ch;
+					}',
 			)
 		);
 	}
 endif;
 add_action( 'init', 'twentytwentyfive_block_styles' );
 
-// Registers pattern categories.
+/*--------------------------------------------------------------
+# Pattern categories
+--------------------------------------------------------------*/
 if ( ! function_exists( 'twentytwentyfive_pattern_categories' ) ) :
-	/**
-	 * Registers pattern categories.
-	 *
-	 * @since Twenty Twenty-Five 1.0
-	 *
-	 * @return void
-	 */
 	function twentytwentyfive_pattern_categories() {
-
 		register_block_pattern_category(
 			'twentytwentyfive_page',
 			array(
@@ -118,15 +91,10 @@ if ( ! function_exists( 'twentytwentyfive_pattern_categories' ) ) :
 endif;
 add_action( 'init', 'twentytwentyfive_pattern_categories' );
 
-// Registers block binding sources.
+/*--------------------------------------------------------------
+# Block bindings for post format
+--------------------------------------------------------------*/
 if ( ! function_exists( 'twentytwentyfive_register_block_bindings' ) ) :
-	/**
-	 * Registers the post format block binding source.
-	 *
-	 * @since Twenty Twenty-Five 1.0
-	 *
-	 * @return void
-	 */
 	function twentytwentyfive_register_block_bindings() {
 		register_block_bindings_source(
 			'twentytwentyfive/format',
@@ -139,15 +107,7 @@ if ( ! function_exists( 'twentytwentyfive_register_block_bindings' ) ) :
 endif;
 add_action( 'init', 'twentytwentyfive_register_block_bindings' );
 
-// Registers block binding callback function for the post format name.
 if ( ! function_exists( 'twentytwentyfive_format_binding' ) ) :
-	/**
-	 * Callback function for the post format name block binding source.
-	 *
-	 * @since Twenty Twenty-Five 1.0
-	 *
-	 * @return string|void Post format name, or nothing if the format is 'standard'.
-	 */
 	function twentytwentyfive_format_binding() {
 		$post_format_slug = get_post_format();
 
@@ -156,3 +116,46 @@ if ( ! function_exists( 'twentytwentyfive_format_binding' ) ) :
 		}
 	}
 endif;
+
+/*--------------------------------------------------------------
+# Enqueue Bootstrap 4 + Font Awesome for footer
+--------------------------------------------------------------*/
+function twentytwentyfive_enqueue_footer_assets() {
+    // Bootstrap CSS
+    wp_enqueue_style(
+        'bootstrap-css',
+        'https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css',
+        array(),
+        '4.0.0'
+    );
+
+    // Font Awesome
+    wp_enqueue_style(
+        'font-awesome',
+        'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css',
+        array(),
+        '4.7.0'
+    );
+
+    // Footer custom CSS
+    wp_enqueue_style(
+        'footer-css',
+        get_stylesheet_directory_uri() . '/assets/css/footer.css', // tạo file này
+        array(),
+        '1.0.0'
+    );
+
+    // jQuery & Bootstrap JS
+    wp_enqueue_script('jquery');
+    wp_enqueue_script(
+        'bootstrap-js',
+        'https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js',
+        array('jquery'),
+        '4.0.0',
+        true
+    );
+}
+add_action('wp_enqueue_scripts', 'twentytwentyfive_enqueue_footer_assets');
+add_action('wp_footer', function() {
+    get_template_part('parts/footer-bootstrap-style');
+});
