@@ -1,27 +1,24 @@
-version: '3.8'
+version: "3.8"
 
 services:
   wordpress:
-    image: wordpress:php8.2-apache
+    image: wordpress:latest
+    container_name: wordpress-local
+    restart: unless-stopped
+    environment:
+      WORDPRESS_DB_HOST: mysql:3306
+      WORDPRESS_DB_USER: root
+      WORDPRESS_DB_PASSWORD: root
+      WORDPRESS_DB_NAME: wp_database
+    volumes:
+      - ./wp_data:/var/www/html
     ports:
-      - "8000:80"
-    environment:
-      WORDPRESS_DB_HOST: db
-      WORDPRESS_DB_USER: wordpress
-      WORDPRESS_DB_PASSWORD: wordpress
-      WORDPRESS_DB_NAME: wordpress
-    volumes:
-      - ./wordpress:/var/www/html
+      - "9000:80" # php-fpm
+    networks:
+      - wsl-network
+      - wpnet
 
-  db:
-    image: mysql:5.7
-    environment:
-      MYSQL_DATABASE: wordpress
-      MYSQL_USER: wordpress
-      MYSQL_PASSWORD: wordpress
-      MYSQL_ROOT_PASSWORD: root
-    volumes:
-      - db_data:/var/lib/mysql
-
-volumes:
-  db_data:
+networks:
+  wpnet:
+  wsl-network:
+    external: true
