@@ -145,10 +145,10 @@ else :
                             $news_page_id = get_option('page_for_posts');
                             $news_archive_url = $news_page_id ? get_permalink($news_page_id) : get_home_url();
                             ?>
-                            <a href="<?php echo esc_url($news_archive_url); ?>" class="view-all-news-button">
-                                XEM TẤT CẢ TIN TỨC
-                            </a>
                         </div>
+                        <a href="<?php echo esc_url($news_archive_url); ?>" class="view-all-news-button">
+                            XEM TẤT CẢ TIN TỨC
+                        </a>
                     <?php endif; ?>
                 </div>
                 <!-- END: Cột 3 Next Post -->
@@ -188,8 +188,9 @@ else :
             if (is_single()) {
                 get_template_part('template-parts/navigation');
             }
-            if ( is_user_logged_in() ) {
-                display_make_a_post_form();
+            // display_make_a_post_form();
+            if (is_single() && (comments_open() || get_comments_number())) {
+                comments_template();
             }else{
                 if ((is_single() || is_page()) && (comments_open() || get_comments_number()) && !post_password_required()) {
                     ?>
