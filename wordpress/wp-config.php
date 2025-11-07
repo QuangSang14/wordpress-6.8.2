@@ -63,6 +63,8 @@ define( 'DB_CHARSET', getenv_docker('WORDPRESS_DB_CHARSET', 'utf8mb4') );
 
 /** The database collate type. Don't change this if in doubt. */
 define( 'DB_COLLATE', getenv_docker('WORDPRESS_DB_COLLATE', '') );
+define('WP_HOME','http://localhost:8090');
+define('WP_SITEURL','http://localhost:8090');
 
 /**#@+
  * Authentication unique keys and salts.
@@ -75,14 +77,14 @@ define( 'DB_COLLATE', getenv_docker('WORDPRESS_DB_COLLATE', '') );
  *
  * @since 2.6.0
  */
-define( 'AUTH_KEY',         getenv_docker('WORDPRESS_AUTH_KEY',         '316ee7c48575ec1755eb9f5bfe5c00bb01668c0c') );
-define( 'SECURE_AUTH_KEY',  getenv_docker('WORDPRESS_SECURE_AUTH_KEY',  '886daba8a884850c9cbdef59ccd4ff43daa6f35c') );
-define( 'LOGGED_IN_KEY',    getenv_docker('WORDPRESS_LOGGED_IN_KEY',    '9e1c3cd58cb6e475102234e01b9f8a6f053f49b7') );
-define( 'NONCE_KEY',        getenv_docker('WORDPRESS_NONCE_KEY',        '99e4c014b93f79a3358aa364d51f1e6eeb9c5343') );
-define( 'AUTH_SALT',        getenv_docker('WORDPRESS_AUTH_SALT',        'c5f4d7ffb1e43b22945be1235163f3be5680edcd') );
-define( 'SECURE_AUTH_SALT', getenv_docker('WORDPRESS_SECURE_AUTH_SALT', 'a3b44c0fd316839d4bd11a48f76cf558656ef2ae') );
-define( 'LOGGED_IN_SALT',   getenv_docker('WORDPRESS_LOGGED_IN_SALT',   '2b7d45a6e937a605dd32ac51ba5e3a6812eac40b') );
-define( 'NONCE_SALT',       getenv_docker('WORDPRESS_NONCE_SALT',       '834a73e1054a40cf55e2f102860de89eb2ed870d') );
+define( 'AUTH_KEY',         getenv_docker('WORDPRESS_AUTH_KEY',         '20d431ccbd987a0ee5c2d70b206deffadfed6c73') );
+define( 'SECURE_AUTH_KEY',  getenv_docker('WORDPRESS_SECURE_AUTH_KEY',  '86a8531bd71d5888dd3ccb5db6cff4c5d3cb1252') );
+define( 'LOGGED_IN_KEY',    getenv_docker('WORDPRESS_LOGGED_IN_KEY',    '32762421cb5aeea403b6dbc2fb7a6d6fa7850e9c') );
+define( 'NONCE_KEY',        getenv_docker('WORDPRESS_NONCE_KEY',        '753c62d970ad59ef4262ec3b9884cad78793642b') );
+define( 'AUTH_SALT',        getenv_docker('WORDPRESS_AUTH_SALT',        '747a0060c4a506055360b7db4a82ce1063270111') );
+define( 'SECURE_AUTH_SALT', getenv_docker('WORDPRESS_SECURE_AUTH_SALT', '64e42a605f01813affa28275531c028c0a5a16ed') );
+define( 'LOGGED_IN_SALT',   getenv_docker('WORDPRESS_LOGGED_IN_SALT',   '9f8fe00f1a3e43dc749324f49bb3da0b817e2c7b') );
+define( 'NONCE_SALT',       getenv_docker('WORDPRESS_NONCE_SALT',       'fc1034749f09a49e8c9b3806937da5fd2ef2f283') );
 // (See also https://wordpress.stackexchange.com/a/152905/199287)
 
 /**#@-*/
@@ -137,3 +139,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Sets up WordPress vars and included files. */
 require_once ABSPATH . 'wp-settings.php';
+
+define('FS_METHOD', 'direct');
